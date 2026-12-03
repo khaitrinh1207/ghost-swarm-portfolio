@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trinh Cong Khai — Full-Stack Developer | Ghost Swarm Portfolio</title>
+<meta name="description" content="Portfolio of Trinh Cong Khai, full-stack developer (Node.js/NestJS, Next.js, Java Spring Boot) — presented as a haunted house assembled live by a swarm of ghost cursors." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👻</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<noscript>
+  <style>
+    /* No JavaScript: no swarm, but the portfolio must still be readable. */
+    [data-build] { opacity: 1 !important; transform: none !important; outline: none !important; }
+    #swarm-layer, .swarm-toggle { display: none !important; }
+  </style>
+</noscript>
+</head>
+<body>
+
+<!-- Ambient haunted scenery (decorative) -->
+<div class="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="bat bat-1"></div>
+  <div class="bat bat-2"></div>
+  <div class="bat bat-3"></div>
+  <div class="fog fog-back"></div>
+  <div class="fog fog-front"></div>
+</div>
+
+<!-- Ghost swarm layer: the ghost cursors live here -->
+<div id="swarm-layer" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Back to top">
+    <span class="brand-ghost" aria-hidden="true">👻</span> khaitc<span class="brand-dot">.dev</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="swarm-toggle" class="swarm-toggle" type="button" aria-pressed="true"
+          title="Turn the ghost swarm effect on or off">
+    👻 Ghost Swarm: <span id="swarm-toggle-state">On</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="section hero" id="hero" data-section>
+    <p class="hero-kicker" data-build>🎃 Welcome to the haunted portfolio of</p>
+    <h1 class="hero-name" data-build>Trinh Cong Khai</h1>
+    <p class="hero-role" data-build>Full-Stack Developer</p>
+    <p class="hero-tagline" data-build>
+      I build web platforms that refuse to die — APIs, storefronts and tools
+      engineered with Node.js, Next.js and Java, then haunted (politely) by a
+      swarm of ghost cursors who assemble this page as you scroll.
+    </p>
+    <div class="hero-actions" data-build>
+      <a class="btn btn-primary" href="#projects">See my work</a>
+      <a class="btn btn-ghost" href="#contact">Summon me</a>
+    </div>
+    <p class="hero-hint" data-build aria-hidden="true">↓ Scroll — the ghosts will build what comes next ↓</p>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about" data-section>
+    <h2 class="section-title" data-build><span class="title-icon" aria-hidden="true">🦇</span> About</h2>
+    <div class="card" data-build>
+      <p>
+        I'm a full-stack developer based in Vietnam with around 7 years of
+        experience designing, building and shipping web products end to end —
+        from database schema to the last pixel. My daily work spans backend
+        services in <strong>Node.js / NestJS</strong> and <strong>Java Spring
+        Boot</strong>, and front ends in <strong>React / Next.js</strong>.
+      </p>
+      <p>
+        I like systems that are boring in production and delightful in the
+        browser: clean APIs, honest performance budgets, and interfaces that
+        guide the eye instead of shouting at it. This page is a small proof —
+        the ghost swarm isn't decoration for its own sake; it walks you
+        through each section in reading order and only "finishes" a section
+        once its content is fully revealed.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section" id="skills" data-section>
+    <h2 class="section-title" data-build><span class="title-icon" aria-hidden="true">🕸️</span> Skills</h2>
+    <div class="skills-grid">
+      <div class="card skill-card" data-build>
+        <h3>Backend</h3>
+        <ul class="tag-list">
+          <li>Node.js</li><li>NestJS</li><li>TypeScript</li>
+          <li>Java</li><li>Spring Boot</li>
+          <li>PostgreSQL</li><li>REST APIs</li><li>Microservices</li>
+        </ul>
+      </div>
+      <div class="card skill-card" data-build>
+        <h3>Frontend</h3>
+        <ul class="tag-list">
+          <li>React</li><li>Next.js</li><li>JavaScript</li>
+          <li>HTML5</li><li>CSS3</li><li>Responsive Design</li>
+        </ul>
+      </div>
+      <div class="card skill-card" data-build>
+        <h3>Tools &amp; Ops</h3>
+        <ul class="tag-list">
+          <li>Git</li><li>Docker</li><li>Linux</li>
+          <li>AWS</li><li>CI/CD</li><li>Automation Tools</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projects" data-section>
+    <h2 class="section-title" data-build><span class="title-icon" aria-hidden="true">⚰️</span> Projects</h2>
+    <div class="projects-grid">
+      <article class="card project-card" data-build>
+        <h3>Phantom Stay — Hotel Booking Experience</h3>
+        <p>
+          A cinematic, mobile-first hotel booking web app: pick a room, take a
+          guided visual tour, watch the price update live (nights × rate +
+          service fee) and reserve in one flow.
+        </p>
+        <ul class="tag-list">
+          <li>Next.js</li><li>NestJS</li><li>PostgreSQL</li>
+        </ul>
+      </article>
+      <article class="card project-card" data-build>
+        <h3>Specter Services — Microservice Migration</h3>
+        <p>
+          Re-platforming a legacy PHP monolith into NestJS microservices:
+          strangler-fig rollout, contract-first APIs and zero-downtime cutover
+          for a high-traffic career platform.
+        </p>
+        <ul class="tag-list">
+          <li>NestJS</li><li>TypeScript</li><li>Docker</li>
+        </ul>
+      </article>
+      <article class="card project-card" data-build>
+        <h3>Moonlight Storefront — E-commerce Front End</h3>
+        <p>
+          A fast Next.js storefront with product storytelling, image-led
+          merchandising and a checkout flow tuned for small online shops.
+        </p>
+        <ul class="tag-list">
+          <li>Next.js</li><li>React</li><li>Node.js</li>
+        </ul>
+      </article>
+      <article class="card project-card" data-build>
+        <h3>Ghost Swarm — This Very Page</h3>
+        <p>
+          A Halloween "costume" for a portfolio: a swarm of named ghost
+          cursors flies in formation and builds each section as you scroll —
+          spooky, but it exists to guide your reading, not to haunt it.
+        </p>
+        <ul class="tag-list">
+          <li>Vanilla JS</li><li>CSS Animation</li><li>Kiro Specs</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact" data-section>
+    <h2 class="section-title" data-build><span class="title-icon" aria-hidden="true">🔮</span> Contact</h2>
+    <div class="card contact-card" data-build>
+      <p>
+        Have a website, a tool, or a haunted legacy system that needs
+        exorcising? I take on full-cycle builds — design, development and
+        delivery, source code included.
+      </p>
+      <ul class="contact-list">
+        <li>🌐 Website: <a href="https://khaitc.dev" rel="noopener">khaitc.dev</a></li>
+        <li>🐙 GitHub: <a href="https://github.com/khaitc-dev" rel="noopener">github.com/khaitc-dev</a></li>
+        <li>✉️ Email: <a href="mailto:khaitc.dev@gmail.com">khaitc.dev@gmail.com</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year">2026</span> Trinh Cong Khai — Built with Kiro (spec-driven), haunted by Ghost Swarm. 🎃</p>
+</footer>
+
+<script src="assets/js/swarm.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

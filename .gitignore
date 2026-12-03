@@ -1,0 +1,13 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local scratch
+*.log
+tmp/
+
+# NOTE: .kiro/ is intentionally NOT ignored.
+# The Kiroween 2026 submission requires the .kiro directory
+# (steering, specs, hooks) to be tracked in this repository.

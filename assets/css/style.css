@@ -1,0 +1,382 @@
+/* ============================================================
+   Ghost Swarm — Haunted Portfolio
+   Dark Halloween theme. The spooky layer must ENHANCE the
+   content: text stays high-contrast, scenery stays behind it.
+   ============================================================ */
+
+:root {
+  --bg: #0b0714;
+  --bg-2: #140b24;
+  --surface: #1b1130;
+  --surface-2: #241640;
+  --ink: #f3eefc;
+  --ink-dim: #b9aede;
+  --pumpkin: #ff8c1a;
+  --pumpkin-soft: #ffb35c;
+  --slime: #9be15d;
+  --violet: #8b5cf6;
+  --line: #3a2766;
+  --radius: 14px;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Creepster", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 80% -10%, #2a1650 0%, transparent 60%),
+              linear-gradient(180deg, var(--bg-2), var(--bg) 40%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+a { color: var(--pumpkin-soft); }
+a:hover { color: var(--pumpkin); }
+
+/* ---------- Ambient scenery ---------- */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.moon {
+  position: absolute;
+  top: 4rem;
+  right: 6vw;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe8, #f5e6b8 55%, #e8d194);
+  box-shadow: 0 0 60px 18px rgba(245, 230, 184, 0.25);
+  opacity: 0.9;
+}
+
+/* Bats: tiny CSS silhouettes drifting across the sky */
+.bat {
+  position: absolute;
+  width: 34px;
+  height: 12px;
+  opacity: 0.75;
+  animation: bat-fly 26s linear infinite;
+}
+.bat::before, .bat::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  width: 30px;
+  height: 11px;
+  background: #05030a;
+  border-radius: 90% 10% 90% 10%;
+  animation: bat-flap 0.5s ease-in-out infinite alternate;
+}
+.bat::before { left: -16px; transform-origin: right center; }
+.bat::after  { right: -16px; transform-origin: left center; animation-delay: 0.1s; }
+.bat-1 { top: 12%; animation-delay: -6s; }
+.bat-2 { top: 22%; animation-delay: -15s; animation-duration: 34s; transform: scale(0.7); }
+.bat-3 { top: 7%;  animation-delay: -21s; animation-duration: 30s; transform: scale(1.25); }
+
+@keyframes bat-fly {
+  from { left: -8%; }
+  to   { left: 108%; }
+}
+@keyframes bat-flap {
+  from { transform: rotate(16deg); }
+  to   { transform: rotate(-22deg); }
+}
+
+/* Fog: two blurred gradient sheets drifting at different speeds */
+.fog {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 180px;
+  border-radius: 50%;
+  filter: blur(38px);
+  background: radial-gradient(ellipse at center, rgba(185, 174, 222, 0.16), transparent 70%);
+}
+.fog-back  { bottom: 12%; animation: fog-drift 46s ease-in-out infinite alternate; }
+.fog-front { bottom: -4%; animation: fog-drift 30s ease-in-out infinite alternate-reverse; opacity: 0.8; }
+
+@keyframes fog-drift {
+  from { transform: translateX(-3%); }
+  to   { transform: translateX(3%); }
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.7rem 1.25rem;
+  background: rgba(11, 7, 20, 0.82);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-dot { color: var(--pumpkin); }
+.brand-ghost { margin-right: 0.25rem; }
+
+.site-nav { display: flex; gap: 1rem; margin-left: auto; }
+.site-nav a { color: var(--ink-dim); text-decoration: none; font-weight: 500; }
+.site-nav a:hover { color: var(--pumpkin-soft); }
+
+.swarm-toggle {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.swarm-toggle:hover { border-color: var(--pumpkin); }
+.swarm-toggle[aria-pressed="false"] { opacity: 0.65; }
+
+/* ---------- Layout & sections ---------- */
+main { position: relative; z-index: 1; }
+
+.section {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 2.5rem;
+}
+
+.hero {
+  text-align: center;
+  padding-top: 6rem;
+  min-height: 78vh;
+}
+
+.hero-kicker {
+  color: var(--slime);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.75rem;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--ink);
+  text-shadow: 0 0 26px rgba(139, 92, 246, 0.55), 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.hero-role {
+  font-size: clamp(1.25rem, 3.5vw, 1.8rem);
+  font-weight: 700;
+  color: var(--pumpkin);
+  margin: 0.6rem 0 1rem;
+}
+
+.hero-tagline {
+  max-width: 620px;
+  margin: 0 auto 1.8rem;
+  color: var(--ink-dim);
+  font-size: 1.05rem;
+}
+
+.hero-actions { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
+.hero-hint { color: var(--ink-dim); font-size: 0.9rem; margin-top: 2.6rem; animation: hint-bob 2.2s ease-in-out infinite; }
+
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.btn-primary { background: var(--pumpkin); color: #221000; }
+.btn-primary:hover { background: var(--pumpkin-soft); color: #221000; }
+.btn-ghost { border-color: var(--violet); color: var(--ink); background: rgba(139, 92, 246, 0.12); }
+.btn-ghost:hover { border-color: var(--pumpkin); color: var(--ink); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 1.4rem;
+  color: var(--ink);
+}
+.title-icon { margin-right: 0.4rem; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.card h3 { margin-top: 0; color: var(--pumpkin-soft); }
+.card p { color: var(--ink-dim); }
+.card p strong { color: var(--ink); }
+
+.skills-grid, .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.1rem;
+}
+
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0;
+  margin: 0.6rem 0 0;
+}
+.tag-list li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(11, 7, 20, 0.55);
+  color: var(--ink);
+}
+
+.contact-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+.contact-list li { margin: 0.45rem 0; color: var(--ink-dim); }
+.contact-list a { font-weight: 600; }
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+  padding: 3rem 1.25rem 3.5rem;
+}
+
+/* ---------- Ghost swarm build states ---------- */
+/* Un-built blocks look like a haunted blueprint: dashed outline,
+   dimmed and shifted, waiting for the ghosts to "raise" them. */
+[data-build] {
+  opacity: 0;
+  transform: translateY(16px) scale(0.985);
+  outline: 1px dashed rgba(139, 92, 246, 0.0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+[data-section]:not([data-built="true"]) [data-build] {
+  outline-color: rgba(139, 92, 246, 0.28);
+  outline-offset: 5px;
+}
+
+[data-build].is-built {
+  opacity: 1;
+  transform: none;
+}
+
+/* When the swarm is off (or reduced motion), everything is simply visible */
+body.swarm-off [data-build] {
+  opacity: 1;
+  transform: none;
+  outline: none;
+  transition: none;
+}
+
+/* ---------- Ghost cursors ---------- */
+#swarm-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ghost-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  will-change: transform;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+
+.ghost-cursor .ghost-body {
+  display: block;
+  animation: ghost-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes ghost-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.ghost-cursor .ghost-label {
+  position: absolute;
+  left: 20px;
+  top: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #160b26;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Little "poof" when a ghost finishes building a block */
+.poof {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 179, 92, 0.95), rgba(255, 140, 26, 0) 70%);
+  animation: poof-pop 0.45s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes poof-pop {
+  from { transform: scale(0.4); opacity: 1; }
+  to   { transform: scale(2.6); opacity: 0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .site-nav { display: none; }
+  .section { padding: 3.2rem 1rem 2rem; }
+  .hero { padding-top: 4rem; }
+  .moon { width: 64px; height: 64px; }
+}
+
+/* ---------- Reduced motion: respect the visitor, always ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bat, .fog, .hero-hint, .ghost-cursor .ghost-body { animation: none !important; }
+  [data-build] { transition: none; }
+}
