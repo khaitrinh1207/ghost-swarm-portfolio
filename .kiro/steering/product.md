@@ -31,7 +31,7 @@ at its expense.**
 
 - Real portfolio content only: real name, real role, real skill stack,
   representative projects, real contact links (khaitc.dev,
-  github.com/khaitc-dev).
+  github.com/khaitrinh1207).
 - Present the author as an independent full-stack developer; do not name
   any employer.
 - All copy in English.
